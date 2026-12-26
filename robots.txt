@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pkswaminathan001.github.io/swami-ai-ventures/sitemap.xml
