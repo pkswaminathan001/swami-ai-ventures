@@ -43,7 +43,7 @@ handlers.run();
 assert.match(elements.results.innerHTML, /Subtotal \+ tax = total — REVIEW/);
 
 const unsafeText = JSON.parse(sample);
-unsafeText.supplier_name = '<img src=x onerror="alert(1)">';
+unsafeText.invoice_number = '<img src=x onerror="alert(1)">';
 elements["invoice-json"].value = JSON.stringify(unsafeText);
 handlers.run();
 assert.match(elements.results.innerHTML, /&lt;img/);
