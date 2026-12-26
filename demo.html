@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A synthetic, rule-based demonstration of document data validation and human exception review.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Synthetic Claims Validation Demo | SWAMI AI VENTURES</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>SWAMI AI VENTURES</strong><small>AI AUTOMATION &amp; BUSINESS SYSTEMS</small></span></a>
+    <nav aria-label="Main navigation"><a href="index.html#services">Services</a><a href="index.html#approach">Approach</a><a class="nav-cta" href="https://www.linkedin.com/company/145644566/" target="_blank" rel="noopener noreferrer">Contact</a></nav>
+  </header>
+  <main>
+    <section class="hero" style="padding-bottom:25px">
+      <p class="kicker">INTERACTIVE CONCEPT DEMONSTRATION</p>
+      <h1>Claims data <span>validation workflow.</span></h1>
+      <p class="hero-copy">Explore how structured claim information can be checked for missing or inconsistent fields and routed for human review.</p>
+    </section>
+    <section class="demo-wrap">
+      <div class="demo-panel">
+        <span class="status-pill">SYNTHETIC DATA ONLY</span>
+        <h2 style="font-size:25px;margin:18px 0 8px">Sample structured claim record</h2>
+        <p style="color:var(--muted);font-size:12px">Edit the JSON fields below, then run the deterministic validation rules. This demo does not upload or transmit data.</p>
+        <label for="claim-json">Claim data (JSON)</label>
+        <textarea id="claim-json" spellcheck="false" aria-describedby="demo-caveat">{
+  "claim_reference": "DEMO-CLM-2048",
+  "policy_reference": "DEMO-POL-7319",
+  "loss_date": "2026-11-18",
+  "loss_state": "TX",
+  "vehicle_count": 2,
+  "driver_name": "Alex Morgan",
+  "vehicle_vin": "ZXCVBNM1234567890",
+  "incident_description": "Synthetic rear-end collision at a junction."
+}</textarea>
+        <div class="demo-actions">
+          <button class="demo-button" id="run-checks" type="button">Run validation checks</button>
+          <button class="demo-button secondary" id="reset-sample" type="button">Reset sample</button>
+        </div>
+        <div id="results" class="demo-result" aria-live="polite">
+          <h3>Validation results</h3>
+          <p style="color:var(--muted);font-size:12px">Run the checks to see field-level results and human-review routing.</p>
+        </div>
+        <p class="demo-caveat" id="demo-caveat">Important limitation: this is a client-side, rule-based structured-data demonstration. It does not perform PDF/image upload, OCR, LLM extraction, claim adjudication, or production processing. All sample values are fabricated. Do not enter personal, confidential, or real customer information.</p>
+      </div>
+      <a class="demo-home-link" href="index.html">← Back to SWAMI AI VENTURES</a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">S</span><span><strong>SWAMI AI VENTURES</strong><small>Practical AI. Smarter Operations. Real Business Value.</small></span></a><div><span>Chennai, Tamil Nadu, India</span><a href="https://www.linkedin.com/company/145644566/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><small class="legal">Synthetic demonstration only. Not a production claims system.</small></footer>
+  <script src="demo.js" defer></script>
+</body>
+</html>
