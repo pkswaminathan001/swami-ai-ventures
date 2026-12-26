@@ -4,48 +4,55 @@ const vm = require("node:vm");
 
 const script = fs.readFileSync("demo.js", "utf8");
 const sample = JSON.stringify({
-  claim_reference: "DEMO-CLM-2048",
-  policy_reference: "DEMO-POL-7319",
-  loss_date: "2026-11-18",
-  loss_state: "TX",
-  vehicle_count: 2,
-  driver_name: "Alex Morgan",
-  vehicle_vin: "ZXCVBNM1234567890",
-  incident_description: "Synthetic rear-end collision at a junction."
+  invoice_number: "INV-2026-1042",
+  supplier_name: "Northstar Office Supplies Ltd",
+  invoice_date: "2026-12-02",
+  due_date: "2027-01-01",
+  currency: "GBP",
+  subtotal: 1250,
+  tax: 250,
+  total: 1500,
+  purchase_order_reference: "PO-7781"
 }, null, 2);
 
 const handlers = {};
 const elements = {
-  "claim-json": { value: sample },
+  "invoice-json": { value: sample },
   "results": { innerHTML: "" },
   "run-checks": { addEventListener: (event, fn) => { handlers.run = fn; } },
   "reset-sample": { addEventListener: (event, fn) => { handlers.reset = fn; } }
 };
 const document = { getElementById: id => elements[id] };
-vm.runInNewContext(script, { document, Date, JSON, Number, Array, String, RegExp, Error });
+vm.runInNewContext(script, { document, Date, JSON, Number, Array, String, RegExp, Error, Set });
 
 handlers.run();
-assert.match(elements.results.innerHTML, /8 checks passed/);
+assert.match(elements.results.innerHTML, /11 checks passed/);
 assert.match(elements.results.innerHTML, /RULE CHECKS PASSED/);
 
-const missingReference = JSON.parse(sample);
-missingReference.claim_reference = "";
-elements["claim-json"].value = JSON.stringify(missingReference);
+const duplicate = JSON.parse(sample);
+duplicate.invoice_number = "INV-2026-1001";
+elements["invoice-json"].value = JSON.stringify(duplicate);
 handlers.run();
 assert.match(elements.results.innerHTML, /HUMAN REVIEW REQUIRED/);
-assert.match(elements.results.innerHTML, /Claim reference — REVIEW/);
+assert.match(elements.results.innerHTML, /Duplicate reference check — REVIEW/);
+
+const mismatch = JSON.parse(sample);
+mismatch.total = 1600;
+elements["invoice-json"].value = JSON.stringify(mismatch);
+handlers.run();
+assert.match(elements.results.innerHTML, /Subtotal \+ tax = total — REVIEW/);
 
 const unsafeText = JSON.parse(sample);
-unsafeText.claim_reference = '<img src=x onerror="alert(1)">';
-elements["claim-json"].value = JSON.stringify(unsafeText);
+unsafeText.supplier_name = '<img src=x onerror="alert(1)">';
+elements["invoice-json"].value = JSON.stringify(unsafeText);
 handlers.run();
 assert.match(elements.results.innerHTML, /&lt;img/);
 assert.doesNotMatch(elements.results.innerHTML, /<img/);
 
-elements["claim-json"].value = "{";
+elements["invoice-json"].value = "{";
 handlers.run();
 assert.match(elements.results.innerHTML, /INVALID JSON/);
 
 handlers.reset();
-assert.equal(elements["claim-json"].value, sample);
-console.log("PASS: sample validation, exception routing, HTML escaping, invalid JSON handling, and reset.");
+assert.equal(elements["invoice-json"].value, sample);
+console.log("PASS: invoice checks, duplicate review, arithmetic mismatch, HTML escaping, invalid JSON handling, and reset.");
