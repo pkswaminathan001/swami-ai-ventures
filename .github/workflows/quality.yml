@@ -1,0 +1,33 @@
+name: Static website quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check demo.js
+      - name: Test synthetic demo behavior
+        run: node tests/demo-smoke.test.cjs
+      - name: Verify required website files
+        run: |
+          test -s index.html
+          test -s demo.html
+          test -s styles.css
+          test -s demo.js
+          test -s robots.txt
+          test -s sitemap.xml
