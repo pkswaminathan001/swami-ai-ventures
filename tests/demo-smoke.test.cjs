@@ -36,7 +36,7 @@ assert.match(elements.results.innerHTML, /HUMAN REVIEW REQUIRED/);
 assert.match(elements.results.innerHTML, /Claim reference — REVIEW/);
 
 const unsafeText = JSON.parse(sample);
-unsafeText.driver_name = '<img src=x onerror="alert(1)">';
+unsafeText.claim_reference = '<img src=x onerror="alert(1)">';
 elements["claim-json"].value = JSON.stringify(unsafeText);
 handlers.run();
 assert.match(elements.results.innerHTML, /&lt;img/);
